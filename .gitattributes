@@ -1,0 +1,4 @@
+# Generated demo viewer/outputs — keep GitHub language stats focused on Python engine source
+projects/**/output/*.html linguist-generated
+projects/**/output/plans/*.svg linguist-generated
+projects/**/output/plans/*.dxf linguist-generated
