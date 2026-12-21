@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "project_name": "Villa Familiale R+1 — El Djazaïr",
+    "project_code": "VILLA-DZ-16",
+    "client_name": "M. Karim Benali",
+    "architect_name": "BEA-DZ Architecture & Ingénierie (Agréé CNOA)",
+    "wilaya": "Alger",
+    "commune": "Draria",
+    "building_type": "villa_individuelle",
+    "rpa2024_zone": "IV",
+    "soil_class": "S2",
+    "climate_zone": "A",
+    "finishing_tier": "standard",
+    "tva_rate": 0.19,
+    "ext_wall_thickness_m": 0.30,
+    "int_wall_thickness_m": 0.10,
+    "foundation_depth_m": 1.60
+  },
+  "plot": {
+    "width_m": 12.0,
+    "depth_m": 16.0,
+    "street_sides": ["south"],
+    "north_angle_deg": 0.0,
+    "setbacks": {
+      "south": 2.0,
+      "north": 0.0,
+      "east": 0.0,
+      "west": 0.0
+    },
+    "cos_max": 2.0,
+    "ces_max": 0.75,
+    "max_height_m": 11.5
+  },
+  "grid": {
+    "axes_x": [0.0, 3.8, 7.6, 12.0],
+    "axes_y": [2.0, 7.0, 10.3, 13.5],
+    "omitted_columns": [[3, 3]],
+    "column_size_cm": [30, 30],
+    "joist_direction": "x"
+  },
+  "floors": [
+    {
+      "level": 0,
+      "name_fr": "Rez-de-Chaussée (RDC)",
+      "name_ar": "الطابق الأرضي",
+      "height_m": 3.20,
+      "slab_type": "corps_creux_16_4",
+      "rooms": [
+        {"id": "rdc_garage", "name_fr": "Garage", "name_ar": "مرآب", "room_type": "garage", "zone": "service", "x": 0.0, "y": 2.0, "w": 3.8, "h": 5.0},
+        {"id": "rdc_hall", "name_fr": "Hall d'Entrée", "name_ar": "بهو الاستقبال", "room_type": "hall", "zone": "circulation", "x": 3.8, "y": 2.0, "w": 3.8, "h": 3.2},
+        {"id": "rdc_deg", "name_fr": "Dégagement", "name_ar": "ممر", "room_type": "couloir", "zone": "circulation", "x": 3.8, "y": 5.2, "w": 1.8, "h": 5.1},
+        {"id": "rdc_wc", "name_fr": "WC Invités", "name_ar": "دورة مياه", "room_type": "wc", "zone": "service", "x": 5.6, "y": 5.2, "w": 2.0, "h": 1.8},
+        {"id": "rdc_salon", "name_fr": "Salon d'Hôtes", "name_ar": "صالون الضيوف", "room_type": "salon_hotes", "zone": "jour", "x": 7.6, "y": 2.0, "w": 4.4, "h": 5.0},
+        {"id": "rdc_esc", "name_fr": "Cage d'Escalier", "name_ar": "الدرج", "room_type": "cage_escalier", "zone": "circulation", "x": 0.0, "y": 7.0, "w": 3.8, "h": 3.3},
+        {"id": "rdc_sejour", "name_fr": "Séjour Familial", "name_ar": "غرفة المعيشة", "room_type": "sejour", "zone": "jour", "x": 5.6, "y": 7.0, "w": 6.4, "h": 3.3},
+        {"id": "rdc_sechoir", "name_fr": "Séchoir / Buanderie", "name_ar": "غرفة الغسيل", "room_type": "sechoir", "zone": "service", "x": 0.0, "y": 10.3, "w": 3.8, "h": 3.2},
+        {"id": "rdc_cuisine", "name_fr": "Cuisine", "name_ar": "مطبخ", "room_type": "cuisine", "zone": "service", "x": 3.8, "y": 10.3, "w": 3.8, "h": 3.2},
+        {"id": "rdc_cour_e", "name_fr": "Cour / Houch", "name_ar": "حوش / فناء", "room_type": "cour_houch", "zone": "exterieur", "x": 7.6, "y": 10.3, "w": 4.4, "h": 5.7},
+        {"id": "rdc_cour_n", "name_fr": "Jardin Arrière", "name_ar": "حديقة خلفية", "room_type": "cour_houch", "zone": "exterieur", "x": 0.0, "y": 13.5, "w": 7.6, "h": 2.5}
+      ],
+      "doors": [
+        {"id": "d_gar_ext", "x": 1.9, "y": 2.0, "orientation": "H", "width_m": 2.80, "kind": "garage", "swing": "sliding"},
+        {"id": "d_gar_int", "x": 3.8, "y": 6.0, "orientation": "V", "width_m": 0.90, "kind": "interieure", "swing": "NE"},
+        {"id": "d_entree", "x": 5.7, "y": 2.0, "orientation": "H", "width_m": 1.20, "kind": "entree", "swing": "NE"},
+        {"id": "d_salon", "x": 7.6, "y": 3.6, "orientation": "V", "width_m": 1.10, "kind": "interieure", "swing": "SE"},
+        {"id": "d_wc", "x": 5.6, "y": 6.1, "orientation": "V", "width_m": 0.80, "kind": "interieure", "swing": "NE"},
+        {"id": "d_sejour", "x": 5.6, "y": 8.6, "orientation": "V", "width_m": 1.10, "kind": "interieure", "swing": "NE"},
+        {"id": "d_cuis", "x": 4.7, "y": 10.3, "orientation": "H", "width_m": 0.90, "kind": "interieure", "swing": "NE"},
+        {"id": "d_sechoir", "x": 3.8, "y": 11.9, "orientation": "V", "width_m": 0.85, "kind": "interieure", "swing": "NW"},
+        {"id": "d_esc_rdc", "x": 3.8, "y": 8.6, "orientation": "V", "width_m": 1.10, "kind": "interieure", "swing": "NW"},
+        {"id": "d_cour_sejour", "x": 9.8, "y": 10.3, "orientation": "H", "width_m": 2.00, "kind": "balcon", "swing": "sliding"}
+      ],
+      "windows": [
+        {"id": "w_hall", "x": 4.4, "y": 2.0, "orientation": "H", "width_m": 0.90, "height_m": 1.40, "sill_height_m": 0.90},
+        {"id": "w_salon", "x": 9.8, "y": 2.0, "orientation": "H", "width_m": 2.20, "height_m": 1.40, "sill_height_m": 0.90},
+        {"id": "w_cuis_e", "x": 7.6, "y": 11.9, "orientation": "V", "width_m": 1.40, "height_m": 1.20, "sill_height_m": 1.10},
+        {"id": "w_cuis_n", "x": 5.7, "y": 13.5, "orientation": "H", "width_m": 1.40, "height_m": 1.20, "sill_height_m": 1.10},
+        {"id": "w_sech_n", "x": 1.9, "y": 13.5, "orientation": "H", "width_m": 1.20, "height_m": 1.00, "sill_height_m": 1.20}
+      ],
+      "stairs": [
+        {"id": "st_rdc", "x": 0.3, "y": 7.3, "w": 3.2, "h": 2.7, "kind": "deux_volees", "direction": "west", "num_steps": 19, "flight_width_m": 1.15}
+      ]
+    },
+    {
+      "level": 1,
+      "name_fr": "1er Étage (Espace Nuit)",
+      "name_ar": "الطابق الأول (الجناح العائلي)",
+      "height_m": 3.06,
+      "slab_type": "corps_creux_16_4",
+      "rooms": [
+        {"id": "et1_suite", "name_fr": "Suite Parentale", "name_ar": "جناح الوالدين", "room_type": "suite_parentale", "zone": "nuit", "x": 0.0, "y": 2.0, "w": 3.8, "h": 5.0},
+        {"id": "et1_ch1", "name_fr": "Chambre 1", "name_ar": "غرفة 1", "room_type": "chambre", "zone": "nuit", "x": 3.8, "y": 2.0, "w": 3.8, "h": 3.6},
+        {"id": "et1_ch2", "name_fr": "Chambre 2", "name_ar": "غرفة 2", "room_type": "chambre", "zone": "nuit", "x": 7.6, "y": 2.0, "w": 4.4, "h": 5.0},
+        {"id": "et1_bal_s", "name_fr": "Balcon Sud", "name_ar": "شرفة جنوبية", "room_type": "balcon", "zone": "exterieur", "x": 7.6, "y": 0.9, "w": 4.4, "h": 1.1},
+        {"id": "et1_hall", "name_fr": "Dégagement Nuit", "name_ar": "موزع الغرف", "room_type": "couloir", "zone": "circulation", "x": 3.8, "y": 5.6, "w": 1.8, "h": 4.7},
+        {"id": "et1_sdb", "name_fr": "Salle de Bains", "name_ar": "حمام", "room_type": "sdb", "zone": "service", "x": 5.6, "y": 5.6, "w": 2.0, "h": 2.9},
+        {"id": "et1_wc", "name_fr": "WC", "name_ar": "دورة مياه", "room_type": "wc", "zone": "service", "x": 5.6, "y": 8.5, "w": 2.0, "h": 1.8},
+        {"id": "et1_esc", "name_fr": "Cage d'Escalier", "name_ar": "الدرج", "room_type": "cage_escalier", "zone": "circulation", "x": 0.0, "y": 7.0, "w": 3.8, "h": 3.3},
+        {"id": "et1_ch3", "name_fr": "Chambre 3", "name_ar": "غرفة 3", "room_type": "chambre", "zone": "nuit", "x": 7.6, "y": 7.0, "w": 4.4, "h": 3.3},
+        {"id": "et1_sdb_suite", "name_fr": "SDB Suite", "name_ar": "حمام الجناح", "room_type": "sdb", "zone": "service", "x": 0.0, "y": 10.3, "w": 3.8, "h": 3.2},
+        {"id": "et1_bureau", "name_fr": "Chambre / Bureau", "name_ar": "مكتب / غرفة 4", "room_type": "chambre", "zone": "nuit", "x": 3.8, "y": 10.3, "w": 3.8, "h": 3.2}
+      ],
+      "doors": [
+        {"id": "d_et1_suite", "x": 3.8, "y": 6.2, "orientation": "V", "width_m": 0.90, "kind": "interieure", "swing": "SW"},
+        {"id": "d_et1_ch1", "x": 4.7, "y": 5.6, "orientation": "H", "width_m": 0.90, "kind": "interieure", "swing": "SW"},
+        {"id": "d_et1_ch2", "x": 7.6, "y": 6.2, "orientation": "V", "width_m": 0.90, "kind": "interieure", "swing": "SE"},
+        {"id": "d_et1_bal", "x": 9.8, "y": 2.0, "orientation": "H", "width_m": 1.60, "kind": "balcon", "swing": "sliding"},
+        {"id": "d_et1_sdb", "x": 5.6, "y": 7.0, "orientation": "V", "width_m": 0.80, "kind": "interieure", "swing": "NE"},
+        {"id": "d_et1_wc", "x": 5.6, "y": 9.4, "orientation": "V", "width_m": 0.80, "kind": "interieure", "swing": "NE"},
+        {"id": "d_et1_ch3", "x": 7.6, "y": 8.6, "orientation": "V", "width_m": 0.90, "kind": "interieure", "swing": "NE"},
+        {"id": "d_et1_bur", "x": 4.7, "y": 10.3, "orientation": "H", "width_m": 0.90, "kind": "interieure", "swing": "NE"},
+        {"id": "d_et1_esc", "x": 3.8, "y": 8.6, "orientation": "V", "width_m": 1.10, "kind": "interieure", "swing": "SE"},
+        {"id": "d_et1_sdbs", "x": 3.8, "y": 11.9, "orientation": "V", "width_m": 0.80, "kind": "interieure", "swing": "NW"}
+      ],
+      "windows": [
+        {"id": "w_et1_suite", "x": 1.9, "y": 2.0, "orientation": "H", "width_m": 1.60, "height_m": 1.35, "sill_height_m": 0.95},
+        {"id": "w_et1_ch1", "x": 5.7, "y": 2.0, "orientation": "H", "width_m": 1.50, "height_m": 1.35, "sill_height_m": 0.95},
+        {"id": "w_et1_ch3", "x": 9.8, "y": 10.3, "orientation": "H", "width_m": 1.60, "height_m": 1.35, "sill_height_m": 0.95},
+        {"id": "w_et1_bur", "x": 5.7, "y": 13.5, "orientation": "H", "width_m": 1.50, "height_m": 1.35, "sill_height_m": 0.95},
+        {"id": "w_et1_sdbs", "x": 1.9, "y": 13.5, "orientation": "H", "width_m": 0.80, "height_m": 0.70, "sill_height_m": 1.50}
+      ],
+      "stairs": [
+        {"id": "st_et1", "x": 0.3, "y": 7.3, "w": 3.2, "h": 2.7, "kind": "deux_volees", "direction": "west", "num_steps": 18, "flight_width_m": 1.15}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db-wal
+*.db-shm
+.pytest_cache/
+runtime/
+projects/tg_*/
+projects/*.zip
+*.egg-info/
+src/*.egg-info/

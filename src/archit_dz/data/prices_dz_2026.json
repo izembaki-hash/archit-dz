@@ -1,0 +1,594 @@
+{
+  "metadata": {
+    "currency": "DZD",
+    "reference_date": "Décembre 2026",
+    "base_region": "Alger / Centre (index 1.00) — enquête marché BTP décembre 2026",
+    "note": "Prix indicatifs du marché algérien BTP relevés en décembre 2026 (fournitures + main d'œuvre pour les prix pleins ; fournitures seules pour material_unit_price_dzd). TVA 19% calculée en pied de devis. Actualisables par projet ou via le CLI.",
+    "price_assumptions": {
+      "survey_date": "Décembre 2026",
+      "sources": [
+        "Guidelogement.com — coût de construction maison Algérie 2026 (oct. 2026)",
+        "Ibarmakina.com — prix de vente BPE B25 livré ~11 500 DA/m³ HT",
+        "Relevés marché Ouedkniss / Ennahar / Facebook BTP (ciment, fer, briques, hourdis)",
+        "Bricoram.com & fournisseurs céramique/sanitaire Algérie (carrelage, faïence)",
+        "prix-construction.info Algérie (ratios béton armé, étanchéité, menuiserie alu)"
+      ],
+      "notes": [
+        "Ciment CPJ 42.5 : 480 DA/sac 50 kg (prix marché détaxé, décembre 2026)",
+        "Acier Tor FeE500 : 125 DA/kg (~12 500 DA/quintal, décembre 2026)",
+        "BPE B25 : 11 500 DA/m³ livré ; B15 propreté : 9 000 DA/m³",
+        "Les prix s'entendent hors TVA, TVA 19% ajoutée au pied du devis.",
+        "Fourchettes d'incertitude marché : ±8% sur les fournitures, ±10% sur la main d'œuvre."
+      ]
+    }
+  },
+  "raw_materials": {
+    "cement_cpj425_bag_50kg": {
+      "label_fr": "Ciment CPJ 42.5 (Sac 50 kg)",
+      "label_ar": "إسمنت CPJ 42.5 (كيس 50 كغ)",
+      "unit": "sac",
+      "price_dzd": 480
+    },
+    "rebar_tor_fee500_kg": {
+      "label_fr": "Acier rond à béton Tor FeE500",
+      "label_ar": "حديد تسليح Tor FeE500",
+      "unit": "kg",
+      "price_dzd": 125
+    },
+    "bpe_b25_m3": {
+      "label_fr": "Béton prêt à l'emploi B25 (350 kg/m³)",
+      "label_ar": "خرسانة جاهزة B25 (350 كغ/م³)",
+      "unit": "m3",
+      "price_dzd": 11500
+    },
+    "bpe_b15_proprete_m3": {
+      "label_fr": "Béton de propreté B15 (150 kg/m³)",
+      "label_ar": "خرسانة النظافة B15",
+      "unit": "m3",
+      "price_dzd": 9000
+    },
+    "sand_washed_m3": {
+      "label_fr": "Sable lavé d'oued",
+      "label_ar": "رمل مغسول",
+      "unit": "m3",
+      "price_dzd": 2800
+    },
+    "gravel_5_15_m3": {
+      "label_fr": "Gravier concassé 5/15 - 15/25",
+      "label_ar": "حصى مكسر 5/15 - 15/25",
+      "unit": "m3",
+      "price_dzd": 3000
+    },
+    "brick_12_holes_unit": {
+      "label_fr": "Brique rouge 12 trous (15 cm)",
+      "label_ar": "آجر أحمر 12 ثقب",
+      "unit": "u",
+      "price_dzd": 42
+    },
+    "brick_8_holes_unit": {
+      "label_fr": "Brique rouge 8 trous (10 cm)",
+      "label_ar": "آجر أحمر 8 ثقوب",
+      "unit": "u",
+      "price_dzd": 35
+    },
+    "poutrelle_ml": {
+      "label_fr": "Poutrelle béton précontraint / armé",
+      "label_ar": "عوارض بلاطة (Poutrelle)",
+      "unit": "ml",
+      "price_dzd": 290
+    },
+    "hourdis_16_unit": {
+      "label_fr": "Corps creux (Hourdis 16 cm)",
+      "label_ar": "أجسام مجوفة (Hourdis 16)",
+      "unit": "u",
+      "price_dzd": 55
+    },
+    "hourdis_20_unit": {
+      "label_fr": "Corps creux (Hourdis 20 cm)",
+      "label_ar": "أجسام مجوفة (Hourdis 20)",
+      "unit": "u",
+      "price_dzd": 60
+    },
+    "welded_mesh_m2": {
+      "label_fr": "Treillis soudé Ø5/Ø6",
+      "label_ar": "شبك ملحوم",
+      "unit": "m2",
+      "price_dzd": 450
+    }
+  },
+  "tier_multipliers": {
+    "economique": {
+      "label_fr": "Économique (Logement fonctionnel / matériaux standards locaux)",
+      "label_ar": "اقتصادي (سكن وظيفي بمواد محلية قياسية)",
+      "gros_oeuvre": 0.94,
+      "second_oeuvre": 0.72
+    },
+    "standard": {
+      "label_fr": "Standard (Qualité courante recommandée / finitions soignées)",
+      "label_ar": "قياسي متوسط (جودة جيدة وتشطيبات متقنة)",
+      "gros_oeuvre": 1.0,
+      "second_oeuvre": 1.0
+    },
+    "haut_standing": {
+      "label_fr": "Haut Standing (Matériaux premium, double vitrage, marbre/porcelanato)",
+      "label_ar": "رفيع المستوى (مواد فاخرة، زجاج مزدوج، رخام/بورسلان)",
+      "gros_oeuvre": 1.08,
+      "second_oeuvre": 1.65
+    }
+  },
+  "bpu_items": {
+    "excavation_fouilles_m3": {
+      "lot": "01_TERRASSEMENTS",
+      "label_fr": "Fouilles en rigoles et en puits en terrain meuble/demi-rocheux",
+      "unit": "m3",
+      "unit_price_dzd": 1600,
+      "material_unit_price_dzd": 750,
+      "category": "gros_oeuvre"
+    },
+    "remblai_compacte_m3": {
+      "lot": "01_TERRASSEMENTS",
+      "label_ar": "ردم ودك التربة",
+      "label_fr": "Remblaiement et compactage avec apport tuf/terre sélectionnée",
+      "unit": "m3",
+      "unit_price_dzd": 1250,
+      "material_unit_price_dzd": 1000,
+      "category": "gros_oeuvre"
+    },
+    "evacuation_terres_m3": {
+      "lot": "01_TERRASSEMENTS",
+      "label_fr": "Évacuation des terres excédentaires à la décharge publique",
+      "unit": "m3",
+      "unit_price_dzd": 1100,
+      "material_unit_price_dzd": 550,
+      "category": "gros_oeuvre"
+    },
+    "beton_proprete_m3": {
+      "lot": "02_INFRASTRUCTURE",
+      "label_fr": "Béton de propreté dosé à 150 kg/m³ (ép. 10 cm)",
+      "unit": "m3",
+      "unit_price_dzd": 12000,
+      "material_unit_price_dzd": 9200,
+      "category": "gros_oeuvre"
+    },
+    "beton_arme_semelles_m3": {
+      "lot": "02_INFRASTRUCTURE",
+      "label_fr": "Béton armé pour semelles isolées / filantes dosé à 350 kg/m³ (fourniture, coffrage, coulage)",
+      "unit": "m3",
+      "unit_price_dzd": 40000,
+      "material_unit_price_dzd": 25500,
+      "category": "gros_oeuvre"
+    },
+    "beton_arme_longrines_m3": {
+      "lot": "02_INFRASTRUCTURE",
+      "label_fr": "Béton armé pour longrines et avant-poteaux dosé à 350 kg/m³",
+      "unit": "m3",
+      "unit_price_dzd": 42000,
+      "material_unit_price_dzd": 26000,
+      "category": "gros_oeuvre"
+    },
+    "herisson_pierre_m3": {
+      "lot": "02_INFRASTRUCTURE",
+      "label_fr": "Hérissonnage en pierres sèches compactées (ép. 20 cm)",
+      "unit": "m3",
+      "unit_price_dzd": 3600,
+      "material_unit_price_dzd": 2500,
+      "category": "gros_oeuvre"
+    },
+    "dalle_flottante_m2": {
+      "lot": "02_INFRASTRUCTURE",
+      "label_fr": "Dallage armé sur hérisson (ép. 12 cm + polyane + treillis soudé)",
+      "unit": "m2",
+      "unit_price_dzd": 4000,
+      "material_unit_price_dzd": 2500,
+      "category": "gros_oeuvre"
+    },
+    "beton_arme_poteaux_m3": {
+      "lot": "03_SUPERSTRUCTURE",
+      "label_fr": "Béton armé pour poteaux et voiles dosé à 350 kg/m³ (y compris coffrage et ferraillage RPA)",
+      "unit": "m3",
+      "unit_price_dzd": 52000,
+      "material_unit_price_dzd": 31000,
+      "category": "gros_oeuvre"
+    },
+    "beton_arme_poutres_m3": {
+      "lot": "03_SUPERSTRUCTURE",
+      "label_fr": "Béton armé pour poutres et chaînages dosé à 350 kg/m³ (y compris coffrage et ferraillage)",
+      "unit": "m3",
+      "unit_price_dzd": 50000,
+      "material_unit_price_dzd": 30000,
+      "category": "gros_oeuvre"
+    },
+    "plancher_corps_creux_16_4_m2": {
+      "lot": "03_SUPERSTRUCTURE",
+      "label_fr": "Plancher en corps creux 16+4 cm (poutrelles, hourdis, treillis et dalle de compression)",
+      "unit": "m2",
+      "unit_price_dzd": 5800,
+      "material_unit_price_dzd": 3100,
+      "category": "gros_oeuvre"
+    },
+    "plancher_corps_creux_20_5_m2": {
+      "lot": "03_SUPERSTRUCTURE",
+      "label_fr": "Plancher en corps creux 20+5 cm (grandes portées > 4.5 m)",
+      "unit": "m2",
+      "unit_price_dzd": 6800,
+      "material_unit_price_dzd": 3900,
+      "category": "gros_oeuvre"
+    },
+    "escalier_beton_arme_m3": {
+      "lot": "03_SUPERSTRUCTURE",
+      "label_fr": "Béton armé pour paillasse et marches d'escalier",
+      "unit": "m3",
+      "unit_price_dzd": 54000,
+      "material_unit_price_dzd": 31000,
+      "category": "gros_oeuvre"
+    },
+    "acrotere_ba_ml": {
+      "lot": "03_SUPERSTRUCTURE",
+      "label_fr": "Acrotère en béton armé (h=60 cm, ép. 10 cm) avec larmier",
+      "unit": "ml",
+      "unit_price_dzd": 4500,
+      "material_unit_price_dzd": 2800,
+      "category": "gros_oeuvre"
+    },
+    "maconnerie_double_paroi_m2": {
+      "lot": "04_MACONNERIE_ENDUITS",
+      "label_fr": "Maçonnerie extérieure double paroi (brique 12T + lame d'air/isolant + brique 8T, ép. 30 cm)",
+      "unit": "m2",
+      "unit_price_dzd": 4300,
+      "material_unit_price_dzd": 2050,
+      "category": "gros_oeuvre"
+    },
+    "cloison_brique_8t_m2": {
+      "lot": "04_MACONNERIE_ENDUITS",
+      "label_fr": "Cloison intérieure simple en briques creuses 8 trous (ép. 10 cm)",
+      "unit": "m2",
+      "unit_price_dzd": 1850,
+      "material_unit_price_dzd": 780,
+      "category": "gros_oeuvre"
+    },
+    "enduit_exterieur_ciment_m2": {
+      "lot": "04_MACONNERIE_ENDUITS",
+      "label_fr": "Enduit extérieur au mortier de ciment en 2 couches (dressage + finition)",
+      "unit": "m2",
+      "unit_price_dzd": 1300,
+      "material_unit_price_dzd": 480,
+      "category": "gros_oeuvre"
+    },
+    "enduit_interieur_platre_m2": {
+      "lot": "04_MACONNERIE_ENDUITS",
+      "label_fr": "Enduit intérieur au plâtre sur murs et plafonds (ou ciment en pièces humides)",
+      "unit": "m2",
+      "unit_price_dzd": 1200,
+      "material_unit_price_dzd": 450,
+      "category": "second_oeuvre"
+    },
+    "forme_pente_terrasse_m2": {
+      "lot": "05_ETANCHEITE_REVETEMENTS",
+      "label_fr": "Forme de pente en béton maigre sur terrasse",
+      "unit": "m2",
+      "unit_price_dzd": 1600,
+      "material_unit_price_dzd": 850,
+      "category": "gros_oeuvre"
+    },
+    "etancheite_bicouche_m2": {
+      "lot": "05_ETANCHEITE_REVETEMENTS",
+      "label_fr": "Étanchéité multicouche / bicouche SBS + isolation thermique polystyrène 4 cm + protection",
+      "unit": "m2",
+      "unit_price_dzd": 3800,
+      "material_unit_price_dzd": 2300,
+      "category": "second_oeuvre"
+    },
+    "revetement_sol_carrelage_m2": {
+      "lot": "05_ETANCHEITE_REVETEMENTS",
+      "label_fr": "Revêtement de sol en dalle de sol / grès cérame sur lit de mortier + plinthes",
+      "unit": "m2",
+      "unit_price_dzd": 4200,
+      "material_unit_price_dzd": 2800,
+      "category": "second_oeuvre"
+    },
+    "faience_murale_m2": {
+      "lot": "05_ETANCHEITE_REVETEMENTS",
+      "label_fr": "Revêtement mural en faïence (cuisine, SDB, WC)",
+      "unit": "m2",
+      "unit_price_dzd": 3600,
+      "material_unit_price_dzd": 2200,
+      "category": "second_oeuvre"
+    },
+    "porte_entree_blindee_u": {
+      "lot": "06_MENUISERIE_FERRONNERIE",
+      "label_fr": "Porte d'entrée principale renforcée / bois massif ou blindée",
+      "unit": "u",
+      "unit_price_dzd": 98000,
+      "material_unit_price_dzd": 85000,
+      "category": "second_oeuvre"
+    },
+    "porte_interieure_u": {
+      "lot": "06_MENUISERIE_FERRONNERIE",
+      "label_fr": "Bloc-porte intérieur isoplane / bois rouge (cadre + serrurerie)",
+      "unit": "u",
+      "unit_price_dzd": 38000,
+      "material_unit_price_dzd": 32000,
+      "category": "second_oeuvre"
+    },
+    "porte_garage_u": {
+      "lot": "06_MENUISERIE_FERRONNERIE",
+      "label_fr": "Rideau ou porte sectionnelle de garage motorisée",
+      "unit": "u",
+      "unit_price_dzd": 155000,
+      "material_unit_price_dzd": 130000,
+      "category": "second_oeuvre"
+    },
+    "fenetre_alu_pvc_m2": {
+      "lot": "06_MENUISERIE_FERRONNERIE",
+      "label_fr": "Fenêtre / porte-fenêtre aluminium ou PVC double vitrage + volet roulant",
+      "unit": "m2",
+      "unit_price_dzd": 31000,
+      "material_unit_price_dzd": 24000,
+      "category": "second_oeuvre"
+    },
+    "garde_corps_escalier_ml": {
+      "lot": "06_MENUISERIE_FERRONNERIE",
+      "label_fr": "Garde-corps d'escalier et balcons en fer forgé / inox",
+      "unit": "ml",
+      "unit_price_dzd": 16000,
+      "material_unit_price_dzd": 11000,
+      "category": "second_oeuvre"
+    },
+    "plomberie_sanitaire_point": {
+      "lot": "07_LOT_TECHNIQUE_PEINTURE",
+      "label_fr": "Plomberie sanitaire complète (PEX/multicouche, évacuation PVC, équipements SDB/WC/Cuisine)",
+      "unit": "m2_shob",
+      "unit_price_dzd": 3400,
+      "material_unit_price_dzd": 2000,
+      "category": "second_oeuvre"
+    },
+    "electricite_batiment_m2": {
+      "lot": "07_LOT_TECHNIQUE_PEINTURE",
+      "label_fr": "Installation électrique complète (tableau, disjoncteurs, gaine ICTA, filerie, appareillage)",
+      "unit": "m2_shob",
+      "unit_price_dzd": 3300,
+      "material_unit_price_dzd": 1900,
+      "category": "second_oeuvre"
+    },
+    "peinture_interieure_m2": {
+      "lot": "07_LOT_TECHNIQUE_PEINTURE",
+      "label_fr": "Peinture vinylique/satinée intérieure (enduit de lissage 2 passes + 2 couches)",
+      "unit": "m2",
+      "unit_price_dzd": 1100,
+      "material_unit_price_dzd": 500,
+      "category": "second_oeuvre"
+    },
+    "peinture_facade_m2": {
+      "lot": "07_LOT_TECHNIQUE_PEINTURE",
+      "label_fr": "Peinture extérieure façade / griffé minéral hydrofuge",
+      "unit": "m2",
+      "unit_price_dzd": 1400,
+      "material_unit_price_dzd": 700,
+      "category": "second_oeuvre"
+    },
+    "mur_cloture_m2": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "Mur de clôture périphérique complet (semelle filante, poteaux BA, maçonnerie, enduit 2 faces, peinture)",
+      "unit": "m2",
+      "unit_price_dzd": 10500,
+      "material_unit_price_dzd": 6300,
+      "category": "gros_oeuvre"
+    },
+    "mur_cloture_ouvrages_fondation_ml": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "Clôture h ≤ 2.50 m — Ouvrages de fondation (fouilles, semelle filante BA 0.35×0.30, poteaux BA 0.20×0.25 tous les 2.50 m, ferraillage, coffrage, remblai et enduit de soubassement)",
+      "unit": "ml",
+      "unit_price_dzd": 8400,
+      "material_unit_price_dzd": 5400,
+      "category": "gros_oeuvre"
+    },
+    "mur_cloture_ouvrages_fondation_h3_ml": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "Clôture h = 3.00 m — Ouvrages de fondation (fouilles, semelle filante BA 0.40×0.35, poteaux BA 0.25×0.30 tous les 2.50 m, ferraillage, coffrage, remblai et enduit de soubassement)",
+      "unit": "ml",
+      "unit_price_dzd": 9600,
+      "material_unit_price_dzd": 6100,
+      "category": "gros_oeuvre"
+    },
+    "mur_cloture_superstructure_m2": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "Clôture — Superstructure (maçonnerie d'agglos 15 cm, couvertine béton, enduit ciment hydrofuge 2 faces, peinture acrylique 2 faces)",
+      "unit": "m2",
+      "unit_price_dzd": 4900,
+      "material_unit_price_dzd": 3100,
+      "category": "gros_oeuvre"
+    },
+    "portail_entree_u": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "Grand portail d'entrée métallique ferronnerie (largeur 4 à 6 m)",
+      "unit": "u",
+      "unit_price_dzd": 240000,
+      "material_unit_price_dzd": 190000,
+      "category": "second_oeuvre"
+    },
+    "portail_entree_h3_u": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "Portail d'entrée métallique à 2 battants, largeur 5.00 m × hauteur 3.00 m, poteaux BA, remplissage tôle, ferronnerie et pose",
+      "unit": "u",
+      "unit_price_dzd": 520000,
+      "material_unit_price_dzd": 333000,
+      "category": "second_oeuvre"
+    },
+    "vrd_cloture_forfait_m2": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "VRD, raccordement assainissement/AEP, cour/parking dallée",
+      "unit": "m2_cour",
+      "unit_price_dzd": 4000,
+      "material_unit_price_dzd": 2600,
+      "category": "second_oeuvre"
+    },
+    "vrd_raccordements_cour_m2": {
+      "lot": "08_VRD_AMENAGEMENTS",
+      "label_fr": "VRD, raccordements AEP/assainissement/électricité et aménagement cour extérieure",
+      "label_ar": "تهيئة خارجية وربط بشبكات المياه والصرف والكهرباء",
+      "unit": "m2_cour",
+      "unit_price_dzd": 3400,
+      "material_unit_price_dzd": 2400,
+      "category": "second_oeuvre"
+    },
+    "citerne_excavation_m3": {
+      "lot": "09_CITERNES_EAU",
+      "label_fr": "Fouille en puits pour citerne enterrée (terrain meuble/demi-rocheux, y c. dressage et reprise)",
+      "label_ar": "حفر حوض خزان أرضي",
+      "unit": "m3",
+      "unit_price_dzd": 1800,
+      "material_unit_price_dzd": 900,
+      "category": "gros_oeuvre"
+    },
+    "citerne_beton_arme_m3": {
+      "lot": "09_CITERNES_EAU",
+      "label_fr": "Béton armé hydrofuge pour citerne enterrée dosé à 400 kg/m³ (radier, voiles périphériques, dalle de couverture, ferraillage et coffrage)",
+      "label_ar": "خرسانة مسلحة مقاومة للماء لخزان أرضي",
+      "unit": "m3",
+      "unit_price_dzd": 48000,
+      "material_unit_price_dzd": 31000,
+      "category": "gros_oeuvre"
+    },
+    "citerne_etancheite_m2": {
+      "lot": "09_CITERNES_EAU",
+      "label_fr": "Étanchéité intérieure de citerne (mortier hydrofuge + résine alimentaire/sikalastique en 2 couches, coulé en eau)",
+      "label_ar": "عزل داخلي للخزان",
+      "unit": "m2",
+      "unit_price_dzd": 2800,
+      "material_unit_price_dzd": 1600,
+      "category": "second_oeuvre"
+    },
+    "citerne_remblai_m3": {
+      "lot": "09_CITERNES_EAU",
+      "label_fr": "Remblaiement périphérique et couverture de citerne en terre/tuf compacté par couches de 20 cm",
+      "label_ar": "ردم حول الخزان",
+      "unit": "m3",
+      "unit_price_dzd": 1250,
+      "material_unit_price_dzd": 1000,
+      "category": "gros_oeuvre"
+    },
+    "citerne_regard_tampon_u": {
+      "lot": "09_CITERNES_EAU",
+      "label_fr": "Regard de visite étanche 60×60 cm avec tampon fonte/BA renforcé, échelle d'accès et tubulures (aspiration/refoulement/trop-plein)",
+      "label_ar": "فتحة تفتيش وغطاء محكم",
+      "unit": "u",
+      "unit_price_dzd": 95000,
+      "material_unit_price_dzd": 75000,
+      "category": "second_oeuvre"
+    },
+    "citerne_raccordement_u": {
+      "lot": "09_CITERNES_EAU",
+      "label_fr": "Raccordement hydraulique complet citerne (conduite AEP/incendie, vannes, clapets, pompe/prise, regards de vanne et essais d'étanchéité)",
+      "label_ar": "توصيل هيدروليكي كامل للخزان",
+      "unit": "u",
+      "unit_price_dzd": 120000,
+      "material_unit_price_dzd": 85000,
+      "category": "second_oeuvre"
+    },
+    "forage_etude_implantation_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Étude hydrogéologique, implantation, déclaration et autorisation de forage",
+      "label_ar": "دراسة هيدروجيولوجية وتحديد الموقع والتصريح بالحفر",
+      "unit": "u",
+      "unit_price_dzd": 85000,
+      "material_unit_price_dzd": 30000,
+      "category": "gros_oeuvre"
+    },
+    "forage_vertical_ml": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Forage vertical Ø 250 mm à la boue/rotary, tubage provisoire et développement (par mètre)",
+      "label_ar": "حفر عمودي بقطر 250 مم بالطين الدوار مع التغليف المؤقت والتطوير (للمتر)",
+      "unit": "ml",
+      "unit_price_dzd": 7500,
+      "material_unit_price_dzd": 4200,
+      "category": "gros_oeuvre"
+    },
+    "forage_tubage_pvc_ml": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Tubage PVC PN16 Ø 200 mm avec crépines sur zone captante",
+      "label_ar": "تغليف PVC PN16 قطر 200 مم مع مصافٍ على منطقة السحب",
+      "unit": "ml",
+      "unit_price_dzd": 3000,
+      "material_unit_price_dzd": 2000,
+      "category": "gros_oeuvre"
+    },
+    "forage_gravier_cementation_ml": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Massif filtrant gravier 3/8 + cimentation annulaire de l'espace annulaire",
+      "label_ar": "حصى ترشيح 3/8 مع إسمنت الحلقة الفراغية",
+      "unit": "ml",
+      "unit_price_dzd": 1200,
+      "material_unit_price_dzd": 800,
+      "category": "gros_oeuvre"
+    },
+    "forage_developpement_essais_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Développement, essai de pompage, analyses physico-chimiques et bactériologiques de l'eau",
+      "label_ar": "تطوير البئر، تجربة الضخ، تحاليل فيزيائية وكيميائية وجرثومية للماء",
+      "unit": "u",
+      "unit_price_dzd": 180000,
+      "material_unit_price_dzd": 70000,
+      "category": "gros_oeuvre"
+    },
+    "forage_pompe_immergee_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Pompe immergée inox 5.5 kW (6 m³/h, HMT 90 m), câble, câble de sécurité et colonne de refoulement",
+      "label_ar": "مضخة غاطسة 5.5 كيلوواط (6 م³/سا، 90 م)، كابل، حبل أمان وأنبوب دفع",
+      "unit": "u",
+      "unit_price_dzd": 350000,
+      "material_unit_price_dzd": 260000,
+      "category": "second_oeuvre"
+    },
+    "forage_armoire_electrique_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Armoire de commande et protection pompe (démarreur, sondes de niveau, protection manque d'eau)",
+      "label_ar": "لوحة تحكم وحماية المضخة (بادئ، مجسات مستوى، حماية من الجفاف)",
+      "unit": "u",
+      "unit_price_dzd": 160000,
+      "material_unit_price_dzd": 110000,
+      "category": "second_oeuvre"
+    },
+    "forage_chloration_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Station de chloration / désinfection par pompe doseuse pour citerne AEP",
+      "label_ar": "محطة كلورة وتعقيم بمضخة جرعاتية لخزان مياه الشرب",
+      "unit": "u",
+      "unit_price_dzd": 135000,
+      "material_unit_price_dzd": 95000,
+      "category": "second_oeuvre"
+    },
+    "forage_raccordement_citernes_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Raccordement forage → 2 citernes en PEHD PN16 Ø 63 mm, vannes, compteur, clapets et robinets à flotteur",
+      "label_ar": "توصيل البئر بالخزانين بأنابيب PEHD PN16 قطر 63 مم مع صمامات وعداد وكرات عائمة",
+      "unit": "u",
+      "unit_price_dzd": 280000,
+      "material_unit_price_dzd": 190000,
+      "category": "second_oeuvre"
+    },
+    "forage_protection_civil_u": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Dalle de protection BA 2×2 m, murette, capot métallique cadenassé et plaque signalétique",
+      "label_ar": "بلاطة حماية خرسانية 2×2 م، سور قصير، غطاء معدني مقفل ولوحة إرشادية",
+      "unit": "u",
+      "unit_price_dzd": 110000,
+      "material_unit_price_dzd": 65000,
+      "category": "gros_oeuvre"
+    },
+    "forage_alimentation_electrique_ml": {
+      "lot": "10_FORAGE_EAU",
+      "label_fr": "Tranchée, fourreau, câble 4×4 mm² et raccordement au tableau électrique",
+      "label_ar": "خندق، أنبوب حماية، كابل 4×4 مم² والتوصيل باللوحة الكهربائية",
+      "unit": "ml",
+      "unit_price_dzd": 1800,
+      "material_unit_price_dzd": 1100,
+      "category": "second_oeuvre"
+    }
+  },
+  "fees_and_taxes": {
+    "architecture_engineering_rate": 0.035,
+    "contingency_rate": 0.05,
+    "tva_rate_btp": 0.19,
+    "note_tva": "TVA BTP standard 19% (9% applicable sur certains programmes immobiliers sociaux/LPA selon loi de finances)."
+  }
+}

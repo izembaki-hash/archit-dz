@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archit-dz"
+version = "1.0.0"
+description = "Algerian Architectural Design, Regulatory Auditing (RPA 2024 / CBA 93 / DTR / Décret 15-19), CAD Drafting (DXF/SVG/PNG/HTML), and DZD BOQ/DQE Estimation Engine"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6,<3.0",
+    "ezdxf>=1.3",
+    "shapely>=2.0",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "openpyxl>=3.1",
+    "reportlab>=4.0",
+    "pillow>=10.0",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+archit-dz = "archit_dz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+archit_dz = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

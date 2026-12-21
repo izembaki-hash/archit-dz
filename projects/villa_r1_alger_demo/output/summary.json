@@ -1,0 +1,28 @@
+{
+  "valid": true,
+  "wilaya": "Alger",
+  "rpa2024_zone": "IV",
+  "climate_zone": "A",
+  "ces": 0.645,
+  "cos": 1.291,
+  "shob_m2": 247.84,
+  "habitable_m2": 201.38,
+  "gros_oeuvre_ht_dzd": 5585761.0,
+  "second_oeuvre_ht_dzd": 7072249.0,
+  "total_ht_dzd": 13733940.85,
+  "total_ttc_dzd": 16343389.61,
+  "cost_per_m2_ttc_dzd": 65943.31,
+  "outputs": {
+    "dxf": "projects/villa_r1_alger_demo/output/plans/VILLA-DZ-16_plans.dxf",
+    "excel_dqe": "projects/villa_r1_alger_demo/output/VILLA-DZ-16_DQE_Devis.xlsx",
+    "pdf_notice": "projects/villa_r1_alger_demo/output/VILLA-DZ-16_Notice_Devis.pdf",
+    "html_studio": "projects/villa_r1_alger_demo/output/studio_viewer.html",
+    "floor_pngs": {
+      "0": "projects/villa_r1_alger_demo/output/plans/plan_rdc.png",
+      "1": "projects/villa_r1_alger_demo/output/plans/plan_etage_1.png"
+    },
+    "plan_de_masse_png": "projects/villa_r1_alger_demo/output/plans/plan_de_masse.png",
+    "coupe_aa_png": "projects/villa_r1_alger_demo/output/plans/coupe_aa.png",
+    "facade_principale_png": "projects/villa_r1_alger_demo/output/plans/facade_principale.png"
+  }
+}
